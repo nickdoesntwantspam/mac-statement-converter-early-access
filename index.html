@@ -305,6 +305,7 @@
       err.hidden = false;
       input.setAttribute('aria-invalid', 'true');
       input.focus();
+      if (err.scrollIntoView) err.scrollIntoView({ block: 'nearest' });
     }
 
     function clearEmailError(input) {
@@ -316,7 +317,7 @@
     (function () {
       var input = document.getElementById('email');
       if (!input) return;
-      input.addEventListener('invalid', function () { showEmailError(input); });
+      input.addEventListener('invalid', function (e) { e.preventDefault(); showEmailError(input); });
       input.addEventListener('input', function () { clearEmailError(input); });
     })();
 
