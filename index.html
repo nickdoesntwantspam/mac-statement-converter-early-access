@@ -6,21 +6,11 @@
   <title>Bank statement converter for Mac: early access</title>
   <meta name="description" content="Turn a PDF statement into CSV, QBO, or OFX on your computer, without uploading a file. A Mac app in the works. It isn&rsquo;t available yet. Join the early-access list for launch updates.">
   <meta name="robots" content="noindex">
-  <!-- Remove noindex once the page is intentionally launched. -->
+  <!-- Keep noindex for the whole fake-door test. -->
 
-  <!--
-    ADS_CONVERSION_TAG
-    Before launch, paste the Google Ads global site tag (gtag.js) here.
-    Do not leave real account or conversion IDs in this draft.
-    Example shape only:
-      <script async src="https://www.googletagmanager.com/gtag/js?id={{ADS_TAG_ID}}"></script>
-      <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', '{{ADS_TAG_ID}}');
-      </script>
-  -->
+  <!-- Google Ads global site tag (account 289-948-3184, conversion action "Converter early access signup") -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18402086716"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-18402086716');</script>
 
   <style>
     :root {
@@ -315,14 +305,15 @@
         return false;
       }
 
-      // ADS_CONVERSION_HOOK: once the Ads tag is installed, fire the conversion
-      // on submit. Replace the placeholder. Do not put a real send_to ID in this draft.
-      // if (typeof gtag === 'function') {
-      //   gtag('event', 'conversion', { send_to: '{{ADS_CONVERSION_SEND_TO}}' });
-      // }
-
       // Let the native POST to the hidden iframe start before hiding the form.
-      setTimeout(showSignedUp, 0);
+      setTimeout(function () {
+        showSignedUp();
+        // Fire the Ads conversion once, only when the thank-you state is shown.
+        if (!window.__converterConversionSent && typeof gtag === 'function') {
+          window.__converterConversionSent = true;
+          gtag('event', 'conversion', { 'send_to': 'AW-18402086716/94zQCMuGysEdELye5sZE' });
+        }
+      }, 0);
       return true;
     }
   </script>
